@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <script>
+    (function () {
+      try {
+        var savedLang = localStorage.getItem("cv-lang");
+        if (savedLang === "pl" || savedLang === "en") document.documentElement.lang = savedLang;
+      } catch (e) {}
+    })();
+  </script>
+  <title>Kacper Walczak — AI Safety, Cybersecurity &amp; Engineering CV</title>
+  <meta name="description" content="Interactive CV of Kacper Walczak — Mechanical Engineer transitioning into AI Safety, Red Teaming, LLM Evaluations, and Cybersecurity &amp; Cryptography.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/print.css" media="print">
+</head>
+<body>
+  <a href="#main-content" id="skip-link" class="skip-link visually-hidden">Skip to main content</a>
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+
+  <header class="site-header" id="site-header">
+    <div class="header-inner" id="header-inner">
+      <a class="site-logo" href="#hero" aria-label="Kacper Walczak — Home">
+        <span class="logo-badge" aria-hidden="true">KW</span>
+        <span class="logo-name">Kacper Walczak</span>
+      </a>
+
+      <nav class="site-nav" id="primary-nav" aria-label="Primary navigation">
+        <button
+          class="menu-button"
+          id="menu-button"
+          type="button"
+          popovertarget="site-menu"
+          popovertargetaction="toggle"
+          aria-controls="site-menu"
+        >
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+          <span id="menu-button-label">Menu</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <!-- Populated dynamically from CV_DATA.ui[lang].nav -->
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="action-pill" id="lang-toggle" title="Switch language to Polish">
+          <span class="action-label" id="lang-toggle-label">PL</span>
+        </button>
+        <button type="button" class="action-pill action-pill--accent" id="nav-print-btn" title="Print or save as PDF">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 9V2h12v7"/>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+            <rect x="6" y="14" width="12" height="8"/>
+          </svg>
+          <span class="action-label" id="nav-print-label">Save PDF</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- ==================== 1. HERO (CANVAS) ==================== -->
+    <section id="hero" class="cv-section band-canvas hero-section" tabindex="-1">
+      <div class="cyber-backdrop" aria-hidden="true">
+        <span class="cyber-glow cyber-glow--1"></span>
+        <span class="cyber-glow cyber-glow--2"></span>
+        <span class="cyber-matrix-grid"></span>
+      </div>
+
+      <div class="container hero-grid">
+        <div class="hero-side">
+          <div class="portrait-card">
+            <div class="dot-grid dot-grid--tl" aria-hidden="true"></div>
+            <div class="dot-grid dot-grid--br" aria-hidden="true"></div>
+            <div class="portrait-frame">
+              <img
+                id="hero-portrait"
+                src="assets/portrait.jpg"
+                alt="Portrait of Kacper Walczak"
+                width="480"
+                height="480"
+                fetchpriority="high"
+              >
+            </div>
+          </div>
+
+          <div class="hero-cta-row">
+            <a href="#contact" class="tilted-btn tilted-btn--primary" id="hero-cta-primary">
+              <span>Let's talk</span>
+            </a>
+            <a href="https://github.com/Walcrax" target="_blank" rel="noopener noreferrer" class="tilted-btn tilted-btn--secondary" id="hero-cta-github">
+              <span>GitHub</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-main">
+          <p class="signature-line" aria-hidden="true">// kacper-walczak · @Walcrax</p>
+          <h1 class="hero-title" id="hero-title">
+            Mechanical Engineer <span class="title-sep">|</span> AI Safety &amp; Cybersecurity
+          </h1>
+          <svg class="brush-underline" aria-hidden="true" viewBox="0 0 320 18" preserveAspectRatio="none">
+            <path d="M4 12 C 75 4, 210 3, 316 10" fill="none" stroke="url(#brush-grad)" stroke-width="5" stroke-linecap="round"/>
+            <defs>
+              <linearGradient id="brush-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="var(--accent-1)"/>
+                <stop offset="100%" stop-color="var(--accent-teal)"/>
+              </linearGradient>
+            </defs>
+          </svg>
+
+          <p class="hero-tagline" id="hero-tagline"></p>
+
+          <div class="hero-focus-tags" id="hero-focus-tags"></div>
+
+          <dl class="hero-stats" id="hero-stats"></dl>
+
+          <div class="hero-meta-strip" id="hero-meta-strip"></div>
+        </div>
+      </div>
+
+      <!-- Print-only compact resume header -->
+      <div class="print-only-header" id="print-only-header" aria-hidden="true"></div>
+    </section>
+
+    <!-- Wave Canvas -> Inset -->
+    <div class="wave-wrap wave-to-inset" aria-hidden="true">
+      <svg class="wave-divider" viewBox="0 0 1440 84" preserveAspectRatio="none">
+        <path d="M0,32 C240,86 480,0 720,42 C960,84 1200,12 1440,48 L1440,84 L0,84 Z" fill="var(--bg-inset)"/>
+      </svg>
+    </div>
+
+    <!-- ==================== 2. ABOUT (INSET) ==================== -->
+    <section id="about" class="cv-section band-inset" tabindex="-1">
+      <div class="watermark" aria-hidden="true" id="wm-about">ABOUT</div>
+      <div class="container" id="about-container"></div>
+    </section>
+
+    <!-- Wave Inset -> Canvas -->
+    <div class="wave-wrap wave-to-canvas" aria-hidden="true">
+      <svg class="wave-divider" viewBox="0 0 1440 84" preserveAspectRatio="none">
+        <path d="M0,48 C280,0 560,88 840,36 C1080,-8 1280,58 1440,28 L1440,84 L0,84 Z" fill="var(--bg-canvas)"/>
+      </svg>
+    </div>
+
+    <!-- ==================== 3. PROJECTS + EQUALIZER (CANVAS) ==================== -->
+    <section id="projects" class="cv-section band-canvas" tabindex="-1">
+      <div class="watermark" aria-hidden="true" id="wm-projects">PROJECTS</div>
+      <div class="container">
+        <div class="section-header" id="projects-header"></div>
+        <div class="filter-bar" id="domain-filter-bar" role="group" aria-label="Domain filter"></div>
+        <div class="projects-timeline" id="projects-list"></div>
+      </div>
+    </section>
+
+    <!-- Wave Canvas -> Inset -->
+    <div class="wave-wrap wave-to-inset" aria-hidden="true">
+      <svg class="wave-divider" viewBox="0 0 1440 84" preserveAspectRatio="none">
+        <path d="M0,26 C320,84 640,4 960,52 C1180,84 1320,28 1440,40 L1440,84 L0,84 Z" fill="var(--bg-inset)"/>
+      </svg>
+    </div>
+
+    <!-- ==================== 4. EXPERIENCE & EDUCATION (INSET) ==================== -->
+    <section id="experience" class="cv-section band-inset" tabindex="-1">
+      <div class="watermark" aria-hidden="true" id="wm-experience">EXPERIENCE</div>
+      <div class="container" id="experience-container"></div>
+    </section>
+
+    <!-- Wave Inset -> Canvas -->
+    <div class="wave-wrap wave-to-canvas" aria-hidden="true">
+      <svg class="wave-divider" viewBox="0 0 1440 84" preserveAspectRatio="none">
+        <path d="M0,54 C240,8 520,82 800,32 C1060,-12 1260,64 1440,30 L1440,84 L0,84 Z" fill="var(--bg-canvas)"/>
+      </svg>
+    </div>
+
+    <!-- ==================== 5. CERTIFICATIONS (CANVAS) ==================== -->
+    <section id="certifications" class="cv-section band-canvas" tabindex="-1">
+      <div class="watermark" aria-hidden="true" id="wm-certifications">CERTIFIED</div>
+      <div class="container" id="certifications-container"></div>
+    </section>
+
+    <!-- Wave Canvas -> Inset -->
+    <div class="wave-wrap wave-to-inset" aria-hidden="true">
+      <svg class="wave-divider" viewBox="0 0 1440 84" preserveAspectRatio="none">
+        <path d="M0,36 C300,82 600,8 920,48 C1160,78 1310,20 1440,44 L1440,84 L0,84 Z" fill="var(--bg-inset)"/>
+      </svg>
+    </div>
+
+    <!-- ==================== 6. RESEARCH INTERESTS (INSET) ==================== -->
+    <section id="research" class="cv-section band-inset" tabindex="-1">
+      <div class="watermark" aria-hidden="true" id="wm-research">RESEARCH</div>
+      <div class="container" id="research-container"></div>
+    </section>
+
+    <!-- Wave Inset -> Canvas -->
+    <div class="wave-wrap wave-to-canvas" aria-hidden="true">
+      <svg class="wave-divider" viewBox="0 0 1440 84" preserveAspectRatio="none">
+        <path d="M0,44 C260,4 540,84 840,28 C1080,-14 1280,58 1440,34 L1440,84 L0,84 Z" fill="var(--bg-canvas)"/>
+      </svg>
+    </div>
+
+    <!-- ==================== 7. SKILLS & CUMULATIVE MATRIX (CANVAS) ==================== -->
+    <section id="skills" class="cv-section band-canvas" tabindex="-1">
+      <div class="watermark" aria-hidden="true" id="wm-skills">MATRIX</div>
+      <div class="container" id="skills-container"></div>
+    </section>
+
+    <!-- Wave Canvas -> Inset -->
+    <div class="wave-wrap wave-to-inset" aria-hidden="true">
+      <svg class="wave-divider" viewBox="0 0 1440 84" preserveAspectRatio="none">
+        <path d="M0,30 C320,86 640,6 980,52 C1200,82 1340,24 1440,42 L1440,84 L0,84 Z" fill="var(--bg-inset)"/>
+      </svg>
+    </div>
+
+    <!-- ==================== 8. CONTACT (INSET) ==================== -->
+    <section id="contact" class="cv-section band-inset contact-section" tabindex="-1">
+      <div class="watermark" aria-hidden="true" id="wm-contact">CONTACT</div>
+      <div class="container" id="contact-container"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer band-inset">
+    <div class="container footer-inner" id="footer-inner"></div>
+  </footer>
+
+  <!-- Native Modal Dialog for Certificate Previews (per dialog & light-dismiss guides) -->
+  <dialog id="cert-dialog" class="cert-dialog" closedby="any" aria-labelledby="cert-dialog-title">
+    <div class="cert-dialog-shell">
+      <div class="cert-dialog-header">
+        <div class="cert-dialog-heading">
+          <p class="cert-dialog-meta" id="cert-dialog-meta"></p>
+          <h1 class="cert-dialog-title" id="cert-dialog-title"></h1>
+        </div>
+        <form method="dialog">
+          <button type="submit" class="cert-dialog-close" id="cert-dialog-close" autofocus aria-label="Close">
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <path d="M18 6 6 18M6 6l12 12"/>
+            </svg>
+          </button>
+        </form>
+      </div>
+      <div class="cert-dialog-tabs" id="cert-dialog-tabs" role="tablist" hidden></div>
+      <div class="cert-dialog-viewer">
+        <iframe id="cert-dialog-frame" class="cert-dialog-frame" title="Certificate document preview" src="about:blank"></iframe>
+        <img id="cert-dialog-img" class="cert-dialog-img" alt="" hidden>
+      </div>
+      <div class="cert-dialog-footer" id="cert-dialog-footer"></div>
+    </div>
+  </dialog>
+
+  <div id="live-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="data/cv-data.js"></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,252 @@
+/* ==========================================================================
+   PRINT / SAVE AS PDF STYLESHEET
+   Produces a crisp, ink-friendly, ATS-compatible 1–2 page CV on white paper
+   directly from the live bilingual CV_DATA without nav chrome, waves, or modals.
+   ========================================================================== */
+
+@page {
+  size: A4;
+  margin: 12mm 14mm;
+}
+
+* {
+  box-shadow: none !important;
+  text-shadow: none !important;
+  backdrop-filter: none !important;
+  animation: none !important;
+  transition: none !important;
+}
+
+body {
+  background: #ffffff !important;
+  color: #111827 !important;
+  font-size: 9.5pt !important;
+  line-height: 1.42 !important;
+}
+
+/* Hide interactive & decorative elements */
+.site-header,
+.scroll-progress,
+.skip-link,
+.cyber-backdrop,
+.wave-wrap,
+.watermark,
+.dot-grid,
+.hero-cta-row,
+.brush-underline,
+.signature-line,
+.hero-focus-tags,
+.hero-stats,
+.hero-meta-strip,
+.filter-bar,
+.equalizer-panel,
+.project-year-bg,
+.cert-actions,
+.cert-view-btn,
+.matrix-panel,
+.contact-section,
+.site-footer,
+dialog,
+.no-print {
+  display: none !important;
+}
+
+.cv-section,
+.band-canvas,
+.band-inset {
+  padding-block: 0.35rem !important;
+  background: #ffffff !important;
+  color: #111827 !important;
+}
+
+.container {
+  inline-size: 100% !important;
+  max-inline-size: none !important;
+  margin: 0 !important;
+}
+
+/* Compact Print Hero + Contact Header */
+.hero-section {
+  min-block-size: auto !important;
+  padding-block: 0 0.5rem !important;
+  border-block-end: 1.5pt solid #111827;
+  margin-block-end: 0.45rem;
+}
+
+.hero-grid {
+  grid-template-columns: 64pt 1fr !important;
+  gap: 12pt !important;
+  text-align: left !important;
+}
+
+.portrait-card {
+  inline-size: 64pt !important;
+  padding: 2pt !important;
+  background: #111827 !important;
+  border-radius: 6pt !important;
+}
+
+.portrait-frame {
+  border-radius: 4pt !important;
+  border: 0 !important;
+}
+
+.hero-title {
+  font-size: 14pt !important;
+  color: #111827 !important;
+  margin-block-end: 2pt !important;
+}
+
+.title-sep {
+  color: #111827 !important;
+}
+
+.hero-tagline {
+  font-size: 9pt !important;
+  color: #374151 !important;
+  margin: 0 !important;
+}
+
+.print-only-header {
+  display: flex !important;
+  flex-wrap: wrap;
+  gap: 4pt 14pt;
+  margin-block-start: 6pt;
+  font-size: 8.8pt;
+  font-weight: 600;
+  color: #111827;
+}
+
+/* Section Headers */
+.section-header {
+  margin-block: 0.55rem 0.35rem !important;
+  border-block-end: 0.75pt solid #cbd5e1;
+  padding-block-end: 2pt;
+}
+
+.section-eyebrow,
+.section-subtitle {
+  display: none !important;
+}
+
+.section-title {
+  font-size: 11.5pt !important;
+  color: #111827 !important;
+}
+
+.mini-heading {
+  color: #111827 !important;
+  font-size: 9.5pt !important;
+}
+
+/* Cards flattened for print */
+.card-surface {
+  background: #ffffff !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  padding: 0.25rem 0 !important;
+  color: #111827 !important;
+  break-inside: avoid;
+}
+
+.about-layout,
+.exp-edu-grid,
+.skills-layout {
+  grid-template-columns: 1fr !important;
+  gap: 0.35rem !important;
+}
+
+.pillars-grid,
+.certs-grid,
+.research-grid {
+  grid-template-columns: repeat(2, 1fr) !important;
+  gap: 0.35rem 0.85rem !important;
+}
+
+.cert-card {
+  grid-row: auto !important;
+  display: block !important;
+}
+
+.project-row {
+  grid-template-columns: 1fr !important;
+  padding-block: 0.15rem !important;
+  gap: 0 !important;
+  break-inside: avoid;
+}
+
+.projects-timeline,
+.exp-stack,
+.skill-groups-stack {
+  gap: 0.35rem !important;
+}
+
+.project-title,
+.role-title,
+.cert-title,
+.research-card h3,
+.edu-card h4,
+.skill-group-card h3 {
+  font-size: 10pt !important;
+  color: #111827 !important;
+}
+
+.project-index,
+.project-subtitle,
+.project-period,
+.role-period,
+.role-company,
+.cert-issuer,
+.cert-date,
+.edu-school,
+.edu-period,
+.list-muted,
+.research-tag {
+  color: #374151 !important;
+  font-size: 8.5pt !important;
+}
+
+.project-desc,
+.project-highlights,
+.role-bullets,
+.cert-note,
+.research-card p,
+.skill-bullets {
+  color: #1f2937 !important;
+  font-size: 8.8pt !important;
+}
+
+.tech-tag,
+.research-tag {
+  border: 0.5pt solid #9ca3af !important;
+  background: #ffffff !important;
+  color: #111827 !important;
+  padding: 1pt 4pt !important;
+}
+
+.project-footer {
+  border-block-start: 0 !important;
+  padding-block-start: 2pt !important;
+}
+
+.tilted-btn {
+  transform: none !important;
+  background: transparent !important;
+  color: #111827 !important;
+  border: 0 !important;
+  padding: 0 !important;
+  min-block-size: auto !important;
+  font-size: 8.5pt !important;
+  text-decoration: underline !important;
+}
+
+.tilted-btn > span {
+  transform: none !important;
+}
+
+a[href^="http"]::after {
+  content: " (" attr(href) ")";
+  font-size: 8pt;
+  font-weight: 400;
+  color: #4b5563;
+}
