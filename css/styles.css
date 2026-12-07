@@ -5,6 +5,14 @@
    subtle phosphor-emerald (#2ee59d) accents.
    ========================================================================== */
 
+@font-face {
+  font-family: "Geist Pixel Square";
+  src: url("../assets/fonts/GeistPixel-Square.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   color-scheme: dark;
   scrollbar-gutter: stable;
@@ -30,6 +38,7 @@
 
   --font-body: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-pixel: "Geist Pixel Square", "Geist Mono", ui-monospace, monospace;
 
   --sheet-max: 52rem;
   --header-height: 3.65rem;
@@ -223,6 +232,13 @@ a {
   font-family: var(--font-mono);
   font-size: 0.78rem;
   font-weight: 700;
+}
+
+.logo-name {
+  font-family: var(--font-pixel);
+  font-weight: 500;
+  font-size: 0.98rem;
+  letter-spacing: 0.01em;
 }
 
 .site-nav {
@@ -420,10 +436,11 @@ a {
 
 .profile-name {
   margin: 0;
-  font-size: clamp(1.5rem, 1.25rem + 1dvw, 1.95rem);
-  font-weight: 700;
-  letter-spacing: -0.025em;
-  line-height: 1.15;
+  font-family: var(--font-pixel);
+  font-size: clamp(1.75rem, 1.5rem + 0.9dvw, 2.25rem);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1.05;
 }
 
 .profile-role {
@@ -903,6 +920,12 @@ button.profile-chip:hover {
 .footer-top-link:hover {
   border-color: var(--accent-1);
   color: var(--accent-1);
+}
+
+.pixel-name {
+  font-family: var(--font-pixel);
+  font-weight: 500;
+  letter-spacing: 0.01em;
 }
 
 /* ==========================================================================

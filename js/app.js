@@ -384,7 +384,11 @@
     if (!footerInner) return;
 
     footerInner.replaceChildren(
-      el("span", { text: "© " + new Date().getFullYear() + " " + DATA.meta.name + " · " + DATA.meta.email }),
+      el("span", null, [
+        document.createTextNode("© " + new Date().getFullYear() + " "),
+        el("span", { className: "pixel-name", text: DATA.meta.name }),
+        document.createTextNode(" · " + DATA.meta.email)
+      ]),
       el("a", { href: "#top", className: "footer-top-link" }, [
         createSvgIcon("m18 15-6-6-6 6", 13),
         el("span", { text: ui.footer.backToTop })
