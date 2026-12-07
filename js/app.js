@@ -173,7 +173,10 @@
     if (portrait) portrait.alt = ui.profile.portraitAlt;
 
     const nameEl = document.getElementById("profile-name");
-    if (nameEl) nameEl.textContent = DATA.meta.name;
+    if (nameEl) {
+      nameEl.textContent = DATA.meta.name;
+      nameEl.setAttribute("data-text", DATA.meta.name);
+    }
 
     const roleEl = document.getElementById("profile-role");
     if (roleEl) roleEl.textContent = t(DATA.profile.role);

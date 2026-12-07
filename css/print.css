@@ -63,6 +63,11 @@ dialog {
   color: #111827 !important;
 }
 
+.profile-name::before,
+.profile-name::after {
+  display: none !important;
+}
+
 .profile-role {
   font-size: 8.8pt !important;
   color: #374151 !important;
