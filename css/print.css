@@ -1,12 +1,10 @@
 /* ==========================================================================
-   PRINT / SAVE AS PDF STYLESHEET
-   Produces a crisp, ink-friendly, ATS-compatible 1–2 page CV on white paper
-   directly from the live bilingual CV_DATA without nav chrome, waves, or modals.
+   PRINT / SAVE AS PDF STYLESHEET (1-PAGE ATS-FRIENDLY RESUME)
    ========================================================================== */
 
 @page {
   size: A4;
-  margin: 12mm 14mm;
+  margin: 11mm 13mm;
 }
 
 * {
@@ -20,233 +18,147 @@
 body {
   background: #ffffff !important;
   color: #111827 !important;
-  font-size: 9.5pt !important;
-  line-height: 1.42 !important;
+  font-size: 9.2pt !important;
+  line-height: 1.38 !important;
 }
 
-/* Hide interactive & decorative elements */
 .site-header,
 .scroll-progress,
 .skip-link,
-.cyber-backdrop,
-.wave-wrap,
-.watermark,
-.dot-grid,
-.hero-cta-row,
-.brush-underline,
-.signature-line,
-.hero-focus-tags,
-.hero-stats,
-.hero-meta-strip,
-.filter-bar,
-.equalizer-panel,
-.project-year-bg,
-.cert-actions,
-.cert-view-btn,
-.matrix-panel,
-.contact-section,
 .site-footer,
-dialog,
-.no-print {
+.copy-email-btn,
+.block-hint,
+.cert-row-badge,
+dialog {
   display: none !important;
 }
 
-.cv-section,
-.band-canvas,
-.band-inset {
-  padding-block: 0.35rem !important;
-  background: #ffffff !important;
-  color: #111827 !important;
-}
-
-.container {
+.cv-sheet {
   inline-size: 100% !important;
   max-inline-size: none !important;
   margin: 0 !important;
+  padding-block: 0 !important;
+  gap: 0.55rem !important;
 }
 
-/* Compact Print Hero + Contact Header */
-.hero-section {
-  min-block-size: auto !important;
-  padding-block: 0 0.5rem !important;
-  border-block-end: 1.5pt solid #111827;
-  margin-block-end: 0.45rem;
+.profile-header {
+  padding-block-end: 0.45rem !important;
+  border-block-end: 1.2pt solid #111827 !important;
+  gap: 0.75rem !important;
 }
 
-.hero-grid {
-  grid-template-columns: 64pt 1fr !important;
-  gap: 12pt !important;
-  text-align: left !important;
-}
-
-.portrait-card {
-  inline-size: 64pt !important;
-  padding: 2pt !important;
+.profile-avatar {
+  inline-size: 56pt !important;
+  padding: 1.5pt !important;
   background: #111827 !important;
-  border-radius: 6pt !important;
+  border-radius: 5pt !important;
 }
 
-.portrait-frame {
-  border-radius: 4pt !important;
-  border: 0 !important;
+.profile-avatar img {
+  border-radius: 3.5pt !important;
 }
 
-.hero-title {
-  font-size: 14pt !important;
-  color: #111827 !important;
-  margin-block-end: 2pt !important;
-}
-
-.title-sep {
+.profile-name {
+  font-size: 15pt !important;
   color: #111827 !important;
 }
 
-.hero-tagline {
-  font-size: 9pt !important;
+.profile-role {
+  font-size: 8.8pt !important;
   color: #374151 !important;
-  margin: 0 !important;
 }
 
-.print-only-header {
-  display: flex !important;
-  flex-wrap: wrap;
-  gap: 4pt 14pt;
-  margin-block-start: 6pt;
-  font-size: 8.8pt;
-  font-weight: 600;
-  color: #111827;
+.profile-tagline {
+  font-size: 8.6pt !important;
+  color: #374151 !important;
 }
 
-/* Section Headers */
-.section-header {
-  margin-block: 0.55rem 0.35rem !important;
-  border-block-end: 0.75pt solid #cbd5e1;
-  padding-block-end: 2pt;
+.profile-chip {
+  border: 0 !important;
+  background: transparent !important;
+  color: #111827 !important;
+  padding: 0 !important;
+  min-block-size: auto !important;
+  font-size: 8.2pt !important;
 }
 
-.section-eyebrow,
-.section-subtitle {
-  display: none !important;
+.cv-block {
+  padding-block-end: 0.45rem !important;
+  border-block-end: 0.6pt solid #d1d5db !important;
 }
 
-.section-title {
-  font-size: 11.5pt !important;
+.block-heading {
+  margin-block-end: 0.3rem !important;
+  font-size: 10.2pt !important;
   color: #111827 !important;
 }
 
-.mini-heading {
-  color: #111827 !important;
-  font-size: 9.5pt !important;
+.block-heading::before {
+  content: "" !important;
 }
 
-/* Cards flattened for print */
-.card-surface {
+.project-card,
+.cert-row {
   background: #ffffff !important;
   border: 0 !important;
-  border-radius: 0 !important;
-  padding: 0.25rem 0 !important;
-  color: #111827 !important;
+  padding: 0.12rem 0 !important;
   break-inside: avoid;
-}
-
-.about-layout,
-.exp-edu-grid,
-.skills-layout {
-  grid-template-columns: 1fr !important;
-  gap: 0.35rem !important;
-}
-
-.pillars-grid,
-.certs-grid,
-.research-grid {
-  grid-template-columns: repeat(2, 1fr) !important;
-  gap: 0.35rem 0.85rem !important;
-}
-
-.cert-card {
-  grid-row: auto !important;
-  display: block !important;
-}
-
-.project-row {
-  grid-template-columns: 1fr !important;
-  padding-block: 0.15rem !important;
-  gap: 0 !important;
-  break-inside: avoid;
-}
-
-.projects-timeline,
-.exp-stack,
-.skill-groups-stack {
-  gap: 0.35rem !important;
 }
 
 .project-title,
-.role-title,
-.cert-title,
-.research-card h3,
-.edu-card h4,
-.skill-group-card h3 {
-  font-size: 10pt !important;
+.cert-row-title,
+.timeline-title,
+.research-topic,
+.compact-list strong {
+  font-size: 9pt !important;
   color: #111827 !important;
 }
 
-.project-index,
-.project-subtitle,
-.project-period,
-.role-period,
-.role-company,
-.cert-issuer,
-.cert-date,
-.edu-school,
-.edu-period,
-.list-muted,
-.research-tag {
-  color: #374151 !important;
-  font-size: 8.5pt !important;
-}
-
+.project-context,
 .project-desc,
-.project-highlights,
-.role-bullets,
-.cert-note,
-.research-card p,
-.skill-bullets {
-  color: #1f2937 !important;
-  font-size: 8.8pt !important;
+.cert-row-meta,
+.timeline-company,
+.timeline-period,
+.timeline-summary,
+.research-list li,
+.compact-list span {
+  font-size: 8.3pt !important;
+  color: #374151 !important;
 }
 
-.tech-tag,
-.research-tag {
+.pill-tag,
+.skill-pill {
   border: 0.5pt solid #9ca3af !important;
   background: #ffffff !important;
   color: #111827 !important;
+  font-size: 7.5pt !important;
   padding: 1pt 4pt !important;
 }
 
-.project-footer {
-  border-block-start: 0 !important;
-  padding-block-start: 2pt !important;
-}
-
-.tilted-btn {
-  transform: none !important;
+.project-link {
+  border: 0 !important;
   background: transparent !important;
   color: #111827 !important;
-  border: 0 !important;
   padding: 0 !important;
-  min-block-size: auto !important;
-  font-size: 8.5pt !important;
-  text-decoration: underline !important;
+  font-size: 7.8pt !important;
 }
 
-.tilted-btn > span {
-  transform: none !important;
+.certs-grid {
+  grid-template-columns: repeat(2, 1fr) !important;
+  gap: 0.2rem 0.85rem !important;
 }
 
-a[href^="http"]::after {
-  content: " (" attr(href) ")";
-  font-size: 8pt;
-  font-weight: 400;
-  color: #4b5563;
+.research-list {
+  gap: 0.2rem 0.85rem !important;
+}
+
+.meta-split {
+  padding-block-start: 0.35rem !important;
+  border-block-start: 0.5pt dashed #d1d5db !important;
+  gap: 0.75rem !important;
+}
+
+.sub-heading {
+  color: #111827 !important;
+  font-size: 8.2pt !important;
 }
