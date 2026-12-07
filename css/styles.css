@@ -28,13 +28,13 @@
   --accent-grad: linear-gradient(135deg, #2ee59d 0%, #10b981 55%, #0d9488 100%);
   --accent-glow: rgba(46, 229, 157, 0.22);
 
-  --font-body: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-body: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   --sheet-max: 52rem;
   --header-height: 3.65rem;
-  --radius-sm: 0.4rem;
-  --radius-md: 0.65rem;
+  --radius-sm: 2px;
+  --radius-md: 3px;
 }
 
 /* Custom Scrollbar */
@@ -46,7 +46,7 @@
 }
 ::-webkit-scrollbar-thumb {
   background: #30363d;
-  border-radius: 999px;
+  border-radius: 0;
 }
 ::-webkit-scrollbar-thumb:hover {
   background: var(--accent-2);
@@ -75,8 +75,8 @@ html {
 body {
   margin: 0;
   font-family: var(--font-body);
-  font-size: 0.95rem;
-  line-height: 1.52;
+  font-size: 0.875rem;
+  line-height: 1.55;
   color: var(--text-primary);
   background-color: var(--bg-canvas);
   background-image:
@@ -216,7 +216,7 @@ a {
   place-items: center;
   inline-size: 1.85rem;
   block-size: 1.85rem;
-  border-radius: 0.42rem;
+  border-radius: 2px;
   background: var(--bg-surface);
   border: 1.5px solid var(--accent-1);
   color: var(--accent-1);
@@ -291,10 +291,10 @@ a {
   display: flex;
   align-items: center;
   min-block-size: 36px;
-  padding: 0.32rem 0.65rem;
+  padding: 0.32rem 0.55rem;
   border-radius: var(--radius-sm);
   text-decoration: none;
-  font-size: 0.84rem;
+  font-size: 0.8rem;
   font-weight: 500;
   color: var(--text-muted);
   border-block-end: 2px solid transparent;
@@ -339,7 +339,7 @@ a {
 
 .site-header.is-wide .site-menu a {
   border-radius: var(--radius-sm) var(--radius-sm) 0 0;
-  padding-inline: 0.5rem;
+  padding-inline: 0.42rem;
 }
 
 .header-actions {
@@ -412,15 +412,6 @@ a {
   scroll-margin-top: calc(var(--header-height) + 1rem);
 }
 
-@media (max-width: 540px) {
-  .profile-header {
-    grid-template-columns: 1fr;
-  }
-  .profile-avatar {
-    order: -1;
-  }
-}
-
 .profile-info {
   min-inline-size: 0;
   display: grid;
@@ -429,7 +420,7 @@ a {
 
 .profile-name {
   margin: 0;
-  font-size: clamp(1.7rem, 1.4rem + 1.1dvw, 2.2rem);
+  font-size: clamp(1.5rem, 1.25rem + 1dvw, 1.95rem);
   font-weight: 700;
   letter-spacing: -0.025em;
   line-height: 1.15;
@@ -438,7 +429,7 @@ a {
 .profile-role {
   margin: 0;
   font-family: var(--font-mono);
-  font-size: 0.88rem;
+  font-size: 0.84rem;
   font-weight: 500;
   color: var(--accent-1);
 }
@@ -446,7 +437,7 @@ a {
 .profile-tagline {
   margin: 0.15rem 0 0.25rem;
   max-inline-size: 56ch;
-  font-size: 0.94rem;
+  font-size: 0.87rem;
   color: var(--text-muted);
 }
 
@@ -490,9 +481,9 @@ button.profile-chip:hover {
 }
 
 .profile-avatar {
-  inline-size: 108px;
+  inline-size: 144px;
   aspect-ratio: 1 / 1;
-  border-radius: 0.75rem;
+  border-radius: 3px;
   padding: 2.5px;
   background: linear-gradient(145deg, rgba(46, 229, 157, 0.6), rgba(48, 54, 61, 0.9));
   box-shadow: 0 0 24px -10px var(--accent-glow);
@@ -501,9 +492,19 @@ button.profile-chip:hover {
 .profile-avatar img {
   inline-size: 100%;
   block-size: 100%;
-  border-radius: 0.6rem;
+  border-radius: 2px;
   object-fit: cover;
   object-position: center 20%;
+}
+
+@media (max-width: 540px) {
+  .profile-header {
+    grid-template-columns: 1fr;
+  }
+  .profile-avatar {
+    order: -1;
+    inline-size: 108px;
+  }
 }
 
 /* ==========================================================================
@@ -632,7 +633,7 @@ button.profile-chip:hover {
 
 .project-title {
   margin: 0;
-  font-size: 0.98rem;
+  font-size: 0.92rem;
   font-weight: 600;
   color: var(--text-primary);
 }
@@ -666,7 +667,7 @@ button.profile-chip:hover {
 
 .project-desc {
   margin: 0;
-  font-size: 0.89rem;
+  font-size: 0.84rem;
   color: var(--text-muted);
 }
 
@@ -680,11 +681,11 @@ button.profile-chip:hover {
 
 .pill-tag {
   padding: 0.14rem 0.48rem;
-  border-radius: 0.3rem;
+  border-radius: 2px;
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid var(--border-subtle);
   font-family: var(--font-mono);
-  font-size: 0.73rem;
+  font-size: 0.72rem;
   color: var(--text-primary);
 }
 
@@ -725,7 +726,7 @@ button.profile-chip:hover {
 
 .cert-row-title {
   margin: 0;
-  font-size: 0.9rem;
+  font-size: 0.84rem;
   font-weight: 600;
   color: var(--text-primary);
   line-height: 1.3;
@@ -779,7 +780,7 @@ button.profile-chip:hover {
 
 .timeline-title {
   margin: 0;
-  font-size: 0.94rem;
+  font-size: 0.88rem;
   font-weight: 600;
   color: var(--text-primary);
 }
@@ -797,7 +798,7 @@ button.profile-chip:hover {
 
 .timeline-summary {
   margin: 0;
-  font-size: 0.87rem;
+  font-size: 0.83rem;
   color: var(--text-muted);
 }
 

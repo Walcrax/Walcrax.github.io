@@ -18,7 +18,7 @@
 body {
   background: #ffffff !important;
   color: #111827 !important;
-  font-size: 9.2pt !important;
+  font-size: 8.6pt !important;
   line-height: 1.38 !important;
 }
 
@@ -51,11 +51,11 @@ dialog {
   inline-size: 56pt !important;
   padding: 1.5pt !important;
   background: #111827 !important;
-  border-radius: 5pt !important;
+  border-radius: 2pt !important;
 }
 
 .profile-avatar img {
-  border-radius: 3.5pt !important;
+  border-radius: 1.5pt !important;
 }
 
 .profile-name {
