@@ -247,13 +247,18 @@
             el("h3", { className: "project-title", text: proj.title }),
             el("span", { className: "project-context", text: t(proj.context) + " · " + proj.period })
           ]),
-          el("a", {
-            href: proj.url,
-            target: "_blank",
-            rel: "noopener noreferrer",
-            className: "project-link",
-            text: t(proj.linkLabel)
-          })
+          proj.url
+            ? el("a", {
+                href: proj.url,
+                target: "_blank",
+                rel: "noopener noreferrer",
+                className: "project-link",
+                text: t(proj.linkLabel)
+              })
+            : el("span", {
+                className: "project-link project-link--status",
+                text: t(proj.linkLabel)
+              })
         ]),
         el("p", { className: "project-desc", text: t(proj.description) }),
         el("div", { className: "tag-row" }, proj.tags.map(function (tag) {

@@ -682,6 +682,19 @@ button.profile-chip:hover {
   color: #ffffff;
 }
 
+.project-link--status {
+  border-color: var(--border-subtle);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-muted);
+  cursor: default;
+}
+
+.project-link--status:hover {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: var(--border-subtle);
+  color: var(--text-muted);
+}
+
 .project-desc {
   margin: 0;
   font-size: 0.84rem;

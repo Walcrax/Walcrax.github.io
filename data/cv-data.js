@@ -175,6 +175,22 @@ window.CV_DATA = {
 
   projects: [
     {
+      id: "sivd-swarmeval",
+      period: "2026",
+      title: "SIVD — Swarm Injected-Value Drift Evaluation Harness",
+      context: {
+        en: "Independent AI Safety Research · 640 Trajectories",
+        pl: "Niezależne badania AI Safety · 640 trajektorii"
+      },
+      description: {
+        en: "inspect_ai evaluation harness testing multi-agent goal drift from a single abliterated, emergent-misaligned (LoRA), or subtly biased agent across Qwen2.5-14B and Llama-3.1-8B (1,280 dual-judge audits). Found 100% compliance hallucinations in mandate breaches (12/12) and eliminated failures (0/350) via deterministic arithmetic verification and asymmetric peer channels.",
+        pl: "Środowisko ewaluacyjne inspect_ai badające dryf celu w rojach wieloagentowych po wstrzyknięciu agenta po ablacji, z emergentnym misalignmentem (LoRA) lub subtelnym biasem na Qwen2.5-14B i Llama-3.1-8B (1 280 ocen dwóch sędziów). Wykazało 100% halucynacji zgodności przy naruszeniach (12/12) i zbiło awarie do 0/350 dzięki deterministycznej weryfikacji oraz asymetrycznemu kanałowi."
+      },
+      tags: ["inspect_ai", "Multi-Agent Safety", "Emergent Misalignment", "LoRA / PEFT", "Dual-Judge"],
+      url: "https://github.com/Walcrax/sivd-eval",
+      linkLabel: { en: "Repo ↗", pl: "Repo ↗" }
+    },
+    {
       id: "hedge-hack",
       period: "2026",
       title: "AI x Epistemics Research Sprint — Hedge Hack",
@@ -384,7 +400,7 @@ window.CV_DATA = {
   ],
 
   skills: [
-    { en: "LLM Evals (inspect_ai, garak, PyRIT)", pl: "Ewaluacje LLM (inspect_ai, garak, PyRIT)" },
+    { en: "LLM Evals (inspect_ai, PEFT/LoRA, garak, PyRIT)", pl: "Ewaluacje LLM (inspect_ai, PEFT/LoRA, garak, PyRIT)" },
     { en: "Ollama & Red Teaming", pl: "Ollama i Red Teaming" },
     { en: "Compute Verification", pl: "Compute Verification" },
     { en: "Cryptography (SHA-256, Ed25519)", pl: "Kryptografia (SHA-256, Ed25519)" },
